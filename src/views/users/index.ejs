@@ -1,16 +1,32 @@
 <h1>Users</h1>
 
-<form id="userForm" class="mb-3">
-  <input type="text" id="name" placeholder="Name" class="form-control mb-2">
-  <input type="email" id="email" placeholder="Email" class="form-control mb-2">
-  <button type="submit" class="btn btn-primary w-100">Save User</button>
-</form>
+<a href="/users/create" class="btn btn-primary mb-2">Create User</a>
 
-<table class="table table-striped" id="userTable">
-  <thead>
-    <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
-  </thead>
-  <tbody></tbody>
-</table>
-
-<!--<script src="/app.js"></script>-->
+<% if (users.length === 0) { %>
+  <p class="text-center">No users found</p>
+<% } else { %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.name %></td>
+          <td><%= user.email %></td>
+          <td>
+            <a href="/users/<%= user._id %>/edit" class="btn btn-sm btn-primary">Edit</a>
+            <a href="/users/<%= user._id %>/show" class="btn btn-sm btn-primary">Show</a>
+            <form method="POST" action="/users/<%= user._id %>/delete" style="display:inline;">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

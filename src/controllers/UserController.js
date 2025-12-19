@@ -1,35 +1,14 @@
 const User = require('../models/User');
 
-/* CREATE */
-exports.store = async (req, res) => {
-  const user = await User.create(req.body);
-  res.status(201).json(user);
-};
 
-/* READ ALL */
-exports.index = async (req, res) => {
-  const users = await User.find();
-  res.json(users);
-};
+exports.index = (req, res) => User.find().then(users => res.render('users/index', { title: 'Users CRUD', users }));
 
-/* READ ONE */
-exports.show = async (req, res) => {
-  const user = await User.findById(req.params.id);
-  res.json(user);
-};
+exports.create = async (req, res) => {res.render('users/create')};
+exports.store = (req, res) => User.create(req.body).then(() => res.redirect('/users'));
 
-/* UPDATE */
-exports.update = async (req, res) => {
-  const user = await User.findByIdAndUpdate(
-    req.params.id,
-    req.body,
-    { new: true }
-  );
-  res.json(user);
-};
+exports.edit = (req, res) => User.findById(req.params.id).then(user => user ? res.render('users/edit', { title: 'Edit User', user }) : res.status(404).send('User not found'));
+exports.update = (req, res) => User.findByIdAndUpdate(req.params.id, req.body, { new: true }).then(user => res.redirect('/users'));
 
-/* DELETE */
-exports.destroy = async (req, res) => {
-  await User.findByIdAndDelete(req.params.id);
-  res.json({ message: 'Deleted successfully' });
-};
+exports.show = (req, res) => User.findById(req.params.id).then(user => user ? res.render('users/show', { title: 'show User', user }) : res.status(404).send('User not found'));
+
+exports.destroy = (req, res) => User.findByIdAndDelete(req.params.id).then(() => res.redirect('/users'));

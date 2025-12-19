@@ -1,0 +1,13 @@
+<h1>show User</h1>
+
+<form method="post" action="/users/<%= user._id %>/update">
+  <div class="mb-2">
+    <input type="text" name="name" value="<%= user.name %>" class="form-control" disabled>
+  </div>
+  <div class="mb-2">
+    <input type="email" name="email" value="<%= user.email %>" class="form-control" disabled>
+  </div>
+  <!--<button type="submit" class="btn btn-primary w-100">Update User</button>-->
+</form>
+
+<a href="/users" class="btn btn-link mt-2">Back to Users List</a>
