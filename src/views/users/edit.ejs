@@ -2,11 +2,19 @@
 
 <form method="post" action="/users/<%= user._id %>/update">
   <div class="mb-2">
-    <input type="text" name="name" value="<%= user.name %>" class="form-control" required>
+    <input type="text" name="name" value="<%= user.name %>" class="form-control">
+    <% if (errors && errors.name) { %>
+      <small class="text-danger"><%= errors.name %></small>
+    <% } %>
   </div>
+
   <div class="mb-2">
-    <input type="email" name="email" value="<%= user.email %>" class="form-control" required>
+    <input type="email" name="email" value="<%= user.email %>" class="form-control">
+    <% if (errors && errors.email) { %>
+      <small class="text-danger"><%= errors.email %></small>
+    <% } %>
   </div>
+
   <button type="submit" class="btn btn-primary w-100">Update User</button>
 </form>
 

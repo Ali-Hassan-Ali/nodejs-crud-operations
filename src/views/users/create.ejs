@@ -1,13 +1,23 @@
 <h1>Create User</h1>
 
 <form id="userForm" method="POST" action="/users/store">
-  <div class="mb-2">
-    <input type="text" name="name" placeholder="Name" class="form-control" required>
+  
+  <div>
+    
   </div>
   <div class="mb-2">
-    <input type="email" name="email" placeholder="Email" class="form-control" required>
+    <input type="text" name="name" placeholder="Name" value="<%= old?.name || '' %>" class="form-control">
+    <% if (errors?.name) { %>
+      <small class="text-danger" style="color: red;"><%= errors.name %></small>
+    <% } %>
+  </div>
+  <div class="mb-2">
+    <input name="email" placeholder="Email" value="<%= old?.email || '' %>" class="form-control">
+    <% if (errors?.email) { %>
+      <small class="text-danger"><%= errors.email %></small>
+    <% } %>
   </div>
   <button type="submit" class="btn btn-primary w-100">Save User</button>
 </form>
 
-<a href="/users/view" class="btn btn-link mt-2">Back to Users List</a>
+<a href="/users" class="btn btn-link mt-2">Back to Users List</a>
